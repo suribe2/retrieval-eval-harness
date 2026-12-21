@@ -53,26 +53,16 @@ def dcg_at_k(retrieved, relevant, k):
 
 
 def ndcg_at_k(retrieved, relevant, k):
-    """Normalized DCG: your DCG divided by the best DCG you could have had.
+    if len(relevant) == 0:
+        return 0.0  # no relevant docs, nothing to grade
 
-    The "ideal" ranking puts every relevant doc at the very top. Its DCG
-    (the IDCG) is the maximum possible score, so dividing by it squeezes
-    the result into 0.0 .. 1.0.
+    idcg = 0  # best possible DCG, built up below
+    n = min(len(relevant), k)  # how many hits can fit in the top k
+    dcg = dcg_at_k(retrieved, relevant, k)  # the retriever's actual score
 
-    Example:
-        retrieved = ["d3", "d1", "d7", "d2"], relevant = {"d1", "d2"}, k = 4
-        DCG  = 1/log2(3) + 1/log2(5)       (hits at rank 2 and rank 4)
-        IDCG = 1/log2(2) + 1/log2(3)       (ideal: hits at rank 1 and rank 2)
-        nDCG = DCG / IDCG ~= 0.6509
+    for i in range(1, n + 1):  # ranks 1..n, as if all were hits
+        idcg += 1 / math.log2(i + 1)
 
-    Edge case: if `relevant` is empty, return 0.0.
-
-    Hints:
-      1. Call your dcg_at_k for the actual DCG.
-      2. For the ideal case: how many relevant docs can fit in the top k?
-         That's min(len(relevant), k). The ideal list is that many hits in
-         a row starting at rank 1. You can build a fake "perfect" retrieved
-         list and reuse dcg_at_k, or just sum the terms in a loop.
-      3. Guard against dividing by zero.
-    """
-    raise NotImplementedError("Write dcg_at_k first, then divide by the ideal DCG.")
+    if idcg == 0:
+        return 0.0  # e.g. k=0; avoids dividing by zero
+    return dcg / idcg  # actual / ideal = a 0-1 grade
