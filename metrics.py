@@ -59,6 +59,18 @@ def reciprocal_rank(retrieved, relevant):
       2. The moment you hit a relevant ID you can `return` straight away.
       3. Careful: position 0 is rank 1. Off-by-one errors live here.
     """
+
+    for i, doc_id in enumerate(retrieved, start=1):
+        if doc_id in relevant:
+            return 1 / i
+    return 0.0
+            
+        
+
+
+
+
+
     raise NotImplementedError("Loop with enumerate, return 1 / rank on the first hit.")
 
 
