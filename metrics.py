@@ -18,59 +18,38 @@ import math
 
 
 def recall_at_k(retrieved, relevant, k):
-    """Return the fraction of relevant documents found in the top k results.
-
-    Args:
-        retrieved: Ranked list of document IDs, best first.
-        relevant: Set of document IDs that should be retrieved.
-        k: Number of top results to consider.
-
-    Returns:
-        A float between 0.0 and 1.0. Returns 0.0 if `relevant` is empty.
-    """
+# recall_at_k
     if len(relevant) == 0:
-        return 0.0
+        return 0.0  # nothing to find; also avoids dividing by zero
 
-    top_k = retrieved[:k]
-    count = 0
+    top_k = retrieved[:k]  # only the first k results count
+    count = 0  # how many relevant docs we found
 
     for doc_id in top_k:
-        if doc_id in relevant:
+        if doc_id in relevant:  # set lookup is fast
             count += 1
 
-    return count / len(relevant)
+    return count / len(relevant)  # fraction of relevant docs found
 
 
 def reciprocal_rank(retrieved, relevant):
-
-    for i, doc_id in enumerate(retrieved, start=1):
+# reciprocal_rank
+    for i, doc_id in enumerate(retrieved, start=1):  # i = rank, starting at 1
         if doc_id in relevant:
-            return 1 / i
-    return 0.0
+            return 1 / i  # score the FIRST hit only, then stop
+    return 0.0  # no relevant doc anywhere in the list
             
 
 
 def dcg_at_k(retrieved, relevant, k):
-    """Discounted cumulative gain: a helper for ndcg_at_k.
+   # dcg_at_k
+    top_k = retrieved[:k]  # only the first k results count
+    total = 0  # running sum, set once before the loop
 
-    Walk the top k results. Each relevant doc adds 1 / log2(rank + 1) to a
-    running total; non-relevant docs add nothing.
-
-        rank 1 -> 1 / log2(2) = 1.0
-        rank 2 -> 1 / log2(3) = 0.6309
-        rank 3 -> 1 / log2(4) = 0.5
-        rank 4 -> 1 / log2(5) = 0.4307
-
-    So a hit near the top is worth more than a hit near the bottom."""
-
-    top_k = retrieved[:k]
-    total = 0
-
-
-    for i, doc_id in enumerate(top_k, start=1):     
+    for i, doc_id in enumerate(top_k, start=1):  # i = rank
         if doc_id in relevant:
-            total += 1 / math.log2(i + 1)
-    return total 
+            total += 1 / math.log2(i + 1)  # higher rank = more points
+    return total  # sum of points for every hit in the top k
 
 
 def ndcg_at_k(retrieved, relevant, k):
