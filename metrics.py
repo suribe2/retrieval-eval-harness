@@ -42,36 +42,12 @@ def recall_at_k(retrieved, relevant, k):
 
 
 def reciprocal_rank(retrieved, relevant):
-    """1 / (rank of the FIRST relevant document), or 0.0 if none is found.
-
-    Ranks start at 1, not 0. So:
-        first relevant doc at rank 1 -> 1.0
-        first relevant doc at rank 2 -> 0.5
-        first relevant doc at rank 3 -> 0.333...
-        no relevant doc anywhere     -> 0.0
-
-    MRR ("mean reciprocal rank") is just the average of this value over all
-    queries. That averaging happens in run_eval.py, not here.
-
-    Hints:
-      1. `for i, doc_id in enumerate(retrieved):` gives you the position i
-         (starting at 0) together with each ID.
-      2. The moment you hit a relevant ID you can `return` straight away.
-      3. Careful: position 0 is rank 1. Off-by-one errors live here.
-    """
 
     for i, doc_id in enumerate(retrieved, start=1):
         if doc_id in relevant:
             return 1 / i
     return 0.0
             
-        
-
-
-
-
-
-    raise NotImplementedError("Loop with enumerate, return 1 / rank on the first hit.")
 
 
 def dcg_at_k(retrieved, relevant, k):
@@ -85,15 +61,16 @@ def dcg_at_k(retrieved, relevant, k):
         rank 3 -> 1 / log2(4) = 0.5
         rank 4 -> 1 / log2(5) = 0.4307
 
-    So a hit near the top is worth more than a hit near the bottom.
+    So a hit near the top is worth more than a hit near the bottom."""
 
-    Hints:
-      1. Same enumerate loop as reciprocal_rank, but over retrieved[:k],
-         and you keep going instead of returning early.
-      2. math.log2(x) is in the standard library (already imported).
-      3. Again: rank = position + 1.
-    """
-    raise NotImplementedError("Sum 1 / log2(rank + 1) over the relevant docs in the top k.")
+    top_k = retrieved[:k]
+    total = 0
+
+
+    for i, doc_id in enumerate(top_k, start=1):     
+        if doc_id in relevant:
+            total += 1 / math.log2(i + 1)
+    return total 
 
 
 def ndcg_at_k(retrieved, relevant, k):
