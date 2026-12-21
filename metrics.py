@@ -1,21 +1,4 @@
-"""Retrieval metrics.
-
-Every function here takes plain Python lists and sets of document IDs and
-returns a float between 0.0 and 1.0. No libraries needed beyond `math`.
-
-Vocabulary used below:
-  retrieved  -- the ranked list your retriever returned, best first,
-                e.g. ["d3", "d1", "d7"]. Position 0 is rank 1.
-  relevant   -- the set of IDs that SHOULD have come back (the labels),
-                e.g. {"d1", "d2"}.
-  k          -- only look at the first k items of `retrieved`.
-
-Your job: replace each `raise NotImplementedError(...)` with real code.
-Run `pytest tests/test_metrics.py -v` after each one.
-"""
-
 import math
-
 
 def recall_at_k(retrieved, relevant, k):
 # recall_at_k
