@@ -1,0 +1,24 @@
+{
+  "documents": [
+    {"id": "d1", "text": "A Python list is an ordered, mutable collection. You can append items and access them by index."},
+    {"id": "d2", "text": "A Python dictionary maps keys to values. Looking up a key is fast on average."},
+    {"id": "d3", "text": "A set stores unique items with no order. Sets support union and intersection."},
+    {"id": "d4", "text": "Tuples are like lists but immutable: once created, their items cannot change."},
+    {"id": "d5", "text": "A for loop repeats a block of code once for each item in a sequence such as a list."},
+    {"id": "d6", "text": "Functions bundle reusable code. Define one with def, give it parameters, and return a value."},
+    {"id": "d7", "text": "Unit tests check that small pieces of code behave correctly. pytest discovers functions whose names start with test."},
+    {"id": "d8", "text": "Reading a file: open it with a with statement so it closes automatically, then call read or iterate over lines."},
+    {"id": "d9", "text": "JSON is a text format for structured data. The json module can load a file into dictionaries and lists."},
+    {"id": "d10", "text": "Recursion is when a function calls itself. Every recursive function needs a base case to stop."}
+  ],
+  "queries": [
+    {"id": "q1", "text": "How do I add an item to the end of a list?", "relevant_ids": ["d1"]},
+    {"id": "q2", "text": "Can I modify a tuple after I create it?", "relevant_ids": ["d4"]},
+    {"id": "q3", "text": "How do I look up a value by key?", "relevant_ids": ["d2"]},
+    {"id": "q4", "text": "How do I load JSON data from a file?", "relevant_ids": ["d8", "d9"]},
+    {"id": "q5", "text": "How do I write tests for my functions?", "relevant_ids": ["d7", "d6"]},
+    {"id": "q6", "text": "Why does a function that calls itself need a base case?", "relevant_ids": ["d10", "d6"]},
+    {"id": "q7", "text": "How do I loop over items in a list?", "relevant_ids": ["d5"]},
+    {"id": "q8", "text": "How do I keep only unique items?", "relevant_ids": ["d3"]}
+  ]
+}
